@@ -1,0 +1,6 @@
+{
+  "name": "Genpodryad — Алматы",
+  "description": "Сайт строительной компании Genpodryad из Алматы: разработка котлованов, вывоз строительного мусора и грунта, доставка инертных материалов с живой синхронизацией прайса из Google Таблицы и учётом заявок.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

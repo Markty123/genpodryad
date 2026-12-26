@@ -466,7 +466,7 @@ export function AdminPanel({
           [
             ['cat', 'Каталог и цены'],
             ['cnt', 'Контент и карта'],
-            ['obj', 'Объекты и фото'],
+            ['obj', 'Объекты и названия'],
             ['con', 'Контакты и график'],
             ['req', newLeadsCount ? `Заявки (${newLeadsCount})` : 'Заявки'],
           ] as Array<[AdminTab, string]>
@@ -899,25 +899,46 @@ export function AdminPanel({
             </div>
           </div>
 
+          <p className="mu mt-[10px] mb-[12px]">
+            Ниже можно редактировать названия объектов на русском (RU) и казахском (KZ).
+            Изменения сохраняются в этом браузере — чтобы обновить подписи для всех
+            посетителей на сайте, пришлите новые названия, и мы обновим их в коде.
+          </p>
+
           {objects.length ? (
-            objects.map((o) => (
+            objects.map((o, idx) => (
               <div key={o.id} className="ar ap" data-c="objects" data-id={o.id}>
                 <img src={withBase(safeImageSrc(o.src))} alt={o.caption} />
-                <label>
-                  Подпись
-                  <input
-                    maxLength={120}
-                    value={o.caption}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      onObjectsChange(
-                        objects.map((x) =>
-                          x.id === o.id ? { ...x, caption: val, captionKz: val } : x
-                        )
-                      );
-                    }}
-                  />
-                </label>
+                <div className="grid gap-[8px]">
+                  <label>
+                    Название объекта #{idx + 1} (RU)
+                    <input
+                      maxLength={120}
+                      placeholder="Например: Экскаватор SDLG на разработке котлована"
+                      value={o.caption}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        onObjectsChange(
+                          objects.map((x) => (x.id === o.id ? { ...x, caption: val } : x))
+                        );
+                      }}
+                    />
+                  </label>
+                  <label>
+                    Название объекта #{idx + 1} (KZ)
+                    <input
+                      maxLength={120}
+                      placeholder="Мысалы: Котлован қазудағы SDLG экскаваторы"
+                      value={o.captionKz || ''}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        onObjectsChange(
+                          objects.map((x) => (x.id === o.id ? { ...x, captionKz: val } : x))
+                        );
+                      }}
+                    />
+                  </label>
+                </div>
                 <button
                   type="button"
                   className={`dl${armedId === `obj-${o.id}` ? ' arm' : ''}`}

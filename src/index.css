@@ -204,8 +204,6 @@ nav a,.hc{white-space:nowrap}
 @keyframes up{to{transform:translate3d(0,0,0)}}
 .fi{backface-visibility:hidden}
 @keyframes fi{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-#adl{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:10px 16px;border:1px solid var(--g);border-radius:6px;color:var(--g2);opacity:1;font-weight:800;text-decoration:none;transition:background .3s,color .3s}
-#adl:hover{background:var(--g);color:var(--k)}
 #v-admin .sh{padding:28px 0 30px}
 #v-admin .sh h1{font-size:clamp(28px,6vw,48px);margin-bottom:.25em}
 #v-admin .sh p.lead{margin-bottom:0;font-size:15px}

@@ -434,18 +434,21 @@ export default function App() {
   // Hash routing with curtain animation (exact timings preserved)
   const applyRoute = useCallback(() => {
     const raw = window.location.hash.slice(1) || 'home';
+    const params = new URLSearchParams(window.location.search);
+    const isStaffQuery = params.get('staff') === '1' || params.get('admin') === '1';
     const isContacts = raw === 'contacts';
     const isDelivery = raw === 'dostavka';
     let targetView: ViewId = 'home';
     if (isContacts) targetView = 'about';
     else if (isDelivery) targetView = 'materialy';
-    else if (
+    else if (raw === 'admin' || raw === 'staff' || (raw === 'home' && isStaffQuery)) {
+      targetView = 'admin';
+    } else if (
       raw === 'kotlovany' ||
       raw === 'vyvoz' ||
       raw === 'materialy' ||
       raw === 'obekty' ||
-      raw === 'about' ||
-      raw === 'admin'
+      raw === 'about'
     ) {
       targetView = raw;
     }
@@ -1756,25 +1759,6 @@ export default function App() {
               <p>
                 <a href={igHref} target="_blank" rel="noopener noreferrer">
                   Instagram
-                </a>
-              </p>
-              <p>
-                <a href="#admin" id="adl">
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="15"
-                    height="15"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect x="3" y="11" width="18" height="11" rx="2" />
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                  </svg>
-                  {String(t.adm_btn)}
                 </a>
               </p>
             </div>

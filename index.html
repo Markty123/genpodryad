@@ -15,6 +15,21 @@
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet" />
     <link rel="preload" as="image" href="%BASE_URL%assets/logo.jpg" />
     <link rel="preload" as="image" href="%BASE_URL%assets/hero-bg.jpg" />
+    <script>
+      if (
+        window.location.protocol === 'http:' &&
+        (window.location.hostname === 'genpodryad.kz' ||
+          window.location.hostname === 'www.genpodryad.kz')
+      ) {
+        window.location.replace(
+          'https://' +
+            window.location.host +
+            window.location.pathname +
+            window.location.search +
+            window.location.hash
+        );
+      }
+    </script>
   </head>
   <body class="ld">
     <div id="root"></div>

@@ -49,9 +49,9 @@ const DEFAULT_CONTACTS: SiteContacts = {
   editSheetUrl: EDIT_SHEET_URL,
   leadsSheetUrl: LEADS_SHEET_URL,
   sheetUrl: DEFAULT_LEADS_WEBHOOK_URL,
-  address: 'добавим из данных компании',
+  address: 'г. Алматы, БЦ «Станица», улица Чаплина 66/71, офис 223.1',
   hours: 'приём заявок 24/7',
-  requisites: 'Название, БИН, банк и документы добавим из данных компании.',
+  requisites: 'Договор, счёт-фактура, НДС, ЭДО — по запросу.',
   instagram: 'https://www.instagram.com/genpodryad.kz',
 };
 
@@ -183,10 +183,20 @@ export default function App() {
     return Array.isArray(saved) && saved.length > 0 ? saved : DEFAULT_OBJECTS;
   });
 
-  const [contacts, setContacts] = useState<SiteContacts>(() => ({
-    ...DEFAULT_CONTACTS,
-    ...loadJson<Partial<SiteContacts>>(K_CON, {}),
-  }));
+  const [contacts, setContacts] = useState<SiteContacts>(() => {
+    const saved = loadJson<Partial<SiteContacts>>(K_CON, {});
+    const merged = { ...DEFAULT_CONTACTS, ...saved };
+    if (!merged.address || merged.address === 'добавим из данных компании') {
+      merged.address = DEFAULT_CONTACTS.address;
+    }
+    if (
+      !merged.requisites ||
+      merged.requisites === 'Название, БИН, банк и документы добавим из данных компании.'
+    ) {
+      merged.requisites = DEFAULT_CONTACTS.requisites;
+    }
+    return merged;
+  });
 
   const [siteContent, setSiteContent] = useState<SiteContent>(() => ({
     ...DEFAULT_SITE_CONTENT,
@@ -223,7 +233,6 @@ export default function App() {
   const [toastOn, setToastOn] = useState(false);
 
   const pgRef = useRef<HTMLDivElement | null>(null);
-  const machRef = useRef<HTMLDivElement | null>(null);
   const statsRef = useRef<HTMLDivElement | null>(null);
   const introPctRef = useRef<HTMLSpanElement | null>(null);
   const scrollUpRef = useRef(false);
@@ -509,9 +518,6 @@ export default function App() {
         const max = Math.max(0, document.documentElement.scrollHeight - cachedVh);
         if (pgRef.current) {
           pgRef.current.style.setProperty('--p', String(max > 0 ? y / max : 0));
-        }
-        if (machRef.current && y < cachedVh * 1.5) {
-          machRef.current.style.transform = `translate3d(0,${(y * 0.14).toFixed(1)}px,0)`;
         }
         const showUp = y > 600;
         if (showUp !== scrollUpRef.current) {
@@ -1027,9 +1033,6 @@ export default function App() {
         {/* HOME */}
         <div className={`view${view === 'home' ? ' act' : ''}`} id="v-home">
           <div className="hero">
-            <div className="mach" ref={machRef}>
-              <img src={LOGO_SRC} alt="" loading="eager" decoding="async" fetchPriority="high" />
-            </div>
             <div className="w">
               <h1>
                 <span>
@@ -1303,13 +1306,6 @@ export default function App() {
                   <ul className="ul">
                     <li>{String(t.kot_work_1)}</li>
                   </ul>
-                  <h2>{String(t.kot_fleet_h)}</h2>
-                  <ul className="ul">
-                    <li>{String(t.kot_fleet_1)}</li>
-                    <li>{String(t.kot_fleet_2)}</li>
-                    <li>{String(t.kot_fleet_3)}</li>
-                  </ul>
-                  <p className="mu">{contentText('fleetModels', 'kot_fleet_note')}</p>
                 </div>
                 <div className="cd rv sp" style={{ ['--d' as string]: '.1s' }}>
                   <h2>{String(t.kot_price_h)}</h2>
@@ -1754,7 +1750,7 @@ export default function App() {
                 {lang === 'kz' ? 'Кесте' : 'График'}: {contacts.hours}
               </p>
               <p className="opacity-70">
-                {lang === 'kz' ? 'Деректемелер' : 'Реквизиты'}: {contacts.requisites}
+                {lang === 'kz' ? 'Мекенжай' : 'Адрес'}: {contacts.address}
               </p>
               <p>
                 <a href={igHref} target="_blank" rel="noopener noreferrer">

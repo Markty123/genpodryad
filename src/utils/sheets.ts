@@ -81,7 +81,7 @@ export const DEFAULT_OBJECTS: ObjectPhoto[] = [
     id: 'o0',
     src: '/assets/aistudio/IMG_4485_3c243a7b.PNG',
     caption: 'Экскаватор SDLG на разработке котлована',
-    captionKz: 'Қазаншұңқыр қазудағы SDLG экскаваторы',
+    captionKz: 'Котлован қазудағы SDLG экскаваторы',
     order: 0,
   },
   {

@@ -6,6 +6,7 @@ import {
   CLIENT_DEFAULT_WEBHOOK_URL,
   fetchCatalogWithFallback,
   submitLeadWithFallback,
+  withBase,
 } from './lib/sheetClient';
 import {
   CATALOG_CATEGORIES,
@@ -38,7 +39,7 @@ const K_CNT_LOCK = 'gp_content_manual';
 const K_REQ = 'gp_leads';
 const K_LANG = 'gp_lang';
 
-const LOGO_SRC = '/assets/logo.jpg';
+const LOGO_SRC = withBase('/assets/logo.jpg');
 
 const DEFAULT_CONTACTS: SiteContacts = {
   phone1: '+7 (775) 806-28-93',
@@ -769,7 +770,7 @@ export default function App() {
       <div key={o.id} className="ph">
         <img
           className="im"
-          src={safeImageSrc(o.src)}
+          src={withBase(safeImageSrc(o.src))}
           alt={lang === 'kz' ? o.captionKz || o.caption : o.caption}
           loading="lazy"
           decoding="async"

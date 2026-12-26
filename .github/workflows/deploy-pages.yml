@@ -30,7 +30,12 @@ jobs:
         run: npm install --no-audit --no-fund
 
       - name: Build static site
-        run: npm run build
+        run: |
+          if [ -f public/CNAME ] && [ -s public/CNAME ]; then
+            VITE_BASE=/ npm run build
+          else
+            VITE_BASE=/genpodryad/ npm run build
+          fi
 
       - name: Keep only real site photos in dist/assets/aistudio
         run: |

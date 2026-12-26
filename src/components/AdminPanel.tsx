@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { verifyAdminPassword } from '../lib/adminAuth';
-import { testWebhookWithFallback } from '../lib/sheetClient';
+import { testWebhookWithFallback, withBase } from '../lib/sheetClient';
 import {
   APPS_SCRIPT_SNIPPET,
   CATALOG_CATEGORIES,
@@ -902,7 +902,7 @@ export function AdminPanel({
           {objects.length ? (
             objects.map((o) => (
               <div key={o.id} className="ar ap" data-c="objects" data-id={o.id}>
-                <img src={safeImageSrc(o.src)} alt={o.caption} />
+                <img src={withBase(safeImageSrc(o.src))} alt={o.caption} />
                 <label>
                   Подпись
                   <input

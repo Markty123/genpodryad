@@ -15,6 +15,17 @@ export const CLIENT_DEFAULT_WEBHOOK_URL = (
   import.meta.env.VITE_LEADS_WEBHOOK_URL || DEFAULT_LEADS_WEBHOOK_URL
 ).trim();
 
+/**
+ * Prefixes root-relative /assets/... URLs with Vite's BASE_URL so images work
+ * identically on "/" (custom domain / dev) and "/genpodryad/" (GitHub Pages subpath).
+ */
+export function withBase(src: string): string {
+  if (!src || !src.startsWith('/assets/')) return src;
+  const rawBase = import.meta.env.BASE_URL || '/';
+  const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+  return `${base}${src.slice(1)}`;
+}
+
 export interface CatalogSyncPayload {
   items?: CatalogItem[];
   siteSettings?: SiteSettingsPatch;

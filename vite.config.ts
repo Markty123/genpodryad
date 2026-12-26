@@ -5,10 +5,29 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
+  const rawBase = process.env.VITE_BASE || '/';
+  const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
   return {
+    base,
     plugins: [
       react(),
       tailwindcss(),
+      // Prefix public /assets/ URLs inside built CSS when deploying under a subpath (e.g. /genpodryad/).
+      {
+        name: 'prefix-public-css-assets',
+        apply: 'build',
+        generateBundle(_options, bundle) {
+          if (base === '/') return;
+          for (const chunk of Object.values(bundle)) {
+            if (chunk.type === 'asset' && chunk.fileName.endsWith('.css') && typeof chunk.source === 'string') {
+              chunk.source = chunk.source
+                .replaceAll('url("/assets/', `url("${base}assets/`)
+                .replaceAll("url('/assets/", `url('${base}assets/`)
+                .replaceAll('url(/assets/', `url(${base}assets/`);
+            }
+          }
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

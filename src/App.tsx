@@ -1492,7 +1492,6 @@ export default function App() {
                   <thead>
                     <tr>
                       <th>{String(t.th_name)}</th>
-                      <th>{String(t.th_fr)}</th>
                       <th>{String(t.th_price)}</th>
                       <th>{String(t.th_unit)}</th>
                       <th>{String(t.th_min)}</th>
@@ -1504,35 +1503,33 @@ export default function App() {
                       if (entry.type === 'group') {
                         return (
                           <tr key={`g-${entry.cat}-${rowIdx}`} className="gh">
-                            <td colSpan={6}>{CAT_MAP[lang][entry.cat] || entry.cat}</td>
+                            <td colSpan={5}>{CAT_MAP[lang][entry.cat] || entry.cat}</td>
                           </tr>
                         );
                       }
                       const m = entry.item;
+                      const fullName = m.fr && m.fr !== '—' ? `${m.name} ${m.fr}` : m.name;
                       return (
                         <tr
                           key={m.id}
                           style={{ ['--d' as string]: `${entry.idx * 0.05}s` }}
                         >
-                          <td>{m.name}</td>
-                          <td>{m.fr}</td>
-                          <td>
+                          <td className="font-semibold">{fullName}</td>
+                          <td className="whitespace-nowrap">
                             <b>
                               {lang === 'kz' ? '' : 'от '}
                               {formatPrice(m.price)}
                             </b>
                           </td>
-                          <td>{m.unit}</td>
-                          <td>
+                          <td className="whitespace-nowrap">{m.unit}</td>
+                          <td className="whitespace-nowrap">
                             {m.min} {m.unit}
                           </td>
-                          <td>
+                          <td className="whitespace-nowrap">
                             <button
                               type="button"
                               className="btn sm"
-                              onClick={() =>
-                                openOrderModal(`${m.name}${m.fr !== '—' ? ` ${m.fr}` : ''}`)
-                              }
+                              onClick={() => openOrderModal(fullName)}
                             >
                               {String(t.btn_order)}
                             </button>
@@ -1543,16 +1540,6 @@ export default function App() {
                   </tbody>
                 </table>
               </div>
-              <p className="gs-note">
-                <span>{String(t.sync_sheet_note)}</span>
-                <a
-                  href={safeHttpUrl(contacts.editSheetUrl) || EDIT_SHEET_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Google Таблица
-                </a>
-              </p>
             </div>
           </section>
           <section className="off" id="dlv">

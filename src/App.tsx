@@ -327,6 +327,7 @@ export default function App() {
             if (patch.wasteExcluded) contentPatch.wasteExcluded = patch.wasteExcluded;
             if (patch.mapEmbed) contentPatch.mapEmbed = patch.mapEmbed;
             if (patch.mapCaption) contentPatch.mapCaption = patch.mapCaption;
+            if (typeof patch.hidePrices === 'string') contentPatch.hidePrices = patch.hidePrices;
             if (Object.keys(contentPatch).length > 0) {
               setSiteContent((prev) => {
                 const next = { ...prev, ...contentPatch };
@@ -1176,8 +1177,16 @@ export default function App() {
                       {m.fr === '—' ? '\u00A0' : `${lang === 'kz' ? 'фракциясы' : 'фракция'} ${m.fr}`}
                     </p>
                     <p className="pr">
-                      {lang === 'kz' ? '' : 'от '}
-                      {formatPrice(m.price)} <small>/ {m.unit}</small>
+                      {siteContent.hidePrices === '1' ? (
+                        <small className="text-[15px] font-bold">
+                          {lang === 'kz' ? 'Бағасы сұраныс бойынша' : 'Цена по запросу'}
+                        </small>
+                      ) : (
+                        <>
+                          {lang === 'kz' ? '' : 'от '}
+                          {formatPrice(m.price)} <small>/ {m.unit}</small>
+                        </>
+                      )}
                     </p>
                     <button
                       type="button"
@@ -1316,8 +1325,16 @@ export default function App() {
                 <div className="cd rv sp" style={{ ['--d' as string]: '.1s' }}>
                   <h2>{String(t.kot_price_h)}</h2>
                   <p className="pr">
-                    {siteContent.kotPrice || 'от 700 ₸'}{' '}
-                    <small>{String(t.kot_price_sub)}</small>
+                    {siteContent.hidePrices === '1' ? (
+                      <small className="text-[17px] font-bold">
+                        {lang === 'kz' ? 'Бағасы сұраныс бойынша' : 'Цена по запросу'}
+                      </small>
+                    ) : (
+                      <>
+                        {siteContent.kotPrice || 'от 700 ₸'}{' '}
+                        <small>{String(t.kot_price_sub)}</small>
+                      </>
+                    )}
                   </p>
                   <p className="mu">{String(t.kot_price_p)}</p>
                   <ul className="ul">
@@ -1433,8 +1450,16 @@ export default function App() {
                 <div className="cd h sp rv" style={{ ['--d' as string]: '.1s' }}>
                   <h2>{String(t.vyv_price_h)}</h2>
                   <p className="pr">
-                    {siteContent.vyvozPrice || 'от 15 000 ₸'}{' '}
-                    <small>{String(t.vyv_price_sub)}</small>
+                    {siteContent.hidePrices === '1' ? (
+                      <small className="text-[17px] font-bold">
+                        {lang === 'kz' ? 'Бағасы сұраныс бойынша' : 'Цена по запросу'}
+                      </small>
+                    ) : (
+                      <>
+                        {siteContent.vyvozPrice || 'от 15 000 ₸'}{' '}
+                        <small>{String(t.vyv_price_sub)}</small>
+                      </>
+                    )}
                   </p>
                   <p className="mu">{contentText('truckCapacity', 'vyv_price_p')}</p>
                 </div>
@@ -1523,8 +1548,14 @@ export default function App() {
                           <td className="font-semibold">{fullName}</td>
                           <td className="whitespace-nowrap">
                             <b>
-                              {lang === 'kz' ? '' : 'от '}
-                              {formatPrice(m.price)}
+                              {siteContent.hidePrices === '1' ? (
+                                lang === 'kz' ? 'Сұраныс бойынша' : 'По запросу'
+                              ) : (
+                                <>
+                                  {lang === 'kz' ? '' : 'от '}
+                                  {formatPrice(m.price)}
+                                </>
+                              )}
                             </b>
                           </td>
                           <td className="whitespace-nowrap">{m.unit}</td>

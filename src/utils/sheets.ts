@@ -380,6 +380,7 @@ export interface SiteContent {
   wasteExcluded: string;
   mapEmbed: string;
   mapCaption: string;
+  hidePrices: string;
 }
 
 export const DEFAULT_SITE_CONTENT: SiteContent = {
@@ -395,6 +396,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   wasteExcluded: 'Список ограничений добавим от компании.',
   mapEmbed: '',
   mapCaption: 'Алматы',
+  hidePrices: '',
 };
 
 export interface ParsedMapEmbed {
@@ -468,6 +470,7 @@ export interface SiteSettingsPatch {
   wasteExcluded?: string;
   mapEmbed?: string;
   mapCaption?: string;
+  hidePrices?: string;
 }
 
 const SETTINGS_KEY_MAP: Array<[keyof SiteSettingsPatch, string[]]> = [
@@ -491,6 +494,7 @@ const SETTINGS_KEY_MAP: Array<[keyof SiteSettingsPatch, string[]]> = [
   ['wasteExcluded', ['wasteexcluded', 'что не вывозим', 'ограничения']],
   ['mapEmbed', ['mapembed', 'карта', 'ссылка на карту', 'код карты']],
   ['mapCaption', ['mapcaption', 'подпись карты']],
+  ['hidePrices', ['hideprices', 'скрыть цены', 'отключить цены', 'цены']],
 ];
 
 /**
@@ -509,7 +513,21 @@ export function parseSiteSettingsCsv(csv: string): SiteSettingsPatch {
 
     for (const [field, aliases] of SETTINGS_KEY_MAP) {
       if (aliases.includes(rawKey)) {
-        patch[field] = rawVal.slice(0, field === 'mapEmbed' ? 1200 : 600);
+        if (field === 'hidePrices') {
+          const norm = rawVal.toLowerCase();
+          patch.hidePrices =
+            norm === '1' ||
+            norm === 'true' ||
+            norm === 'да' ||
+            norm === 'yes' ||
+            norm === 'скрыть' ||
+            norm === 'выкл' ||
+            norm === 'off'
+              ? '1'
+              : '';
+        } else {
+          patch[field] = rawVal.slice(0, field === 'mapEmbed' ? 1200 : 600);
+        }
         break;
       }
     }

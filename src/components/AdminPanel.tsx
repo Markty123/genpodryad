@@ -81,6 +81,7 @@ const SHEET1_SETTINGS_KEYS = [
   ['Что не вывозим', 'Бытовой, токсичный и т.д.'],
   ['Карта', 'Код <iframe> или ссылка'],
   ['Подпись карты', 'Напр. Алматы, база'],
+  ['Скрыть цены', '«да» — скрыть цены, «нет» — показать'],
 ] as const;
 
 async function compressImage(file: File): Promise<string> {
@@ -524,6 +525,44 @@ export function AdminPanel({
                   Открыть таблицу цен
                 </a>
               </div>
+            </div>
+          </div>
+
+          <div className="sheet-box mb-[14px]">
+            <div className="row items-center justify-between gap-3">
+              <div>
+                <h3 className="mb-1">
+                  Показывать цены на сайте:{' '}
+                  <span>{siteContent.hidePrices === '1' ? 'ВЫКЛЮЧЕНО' : 'ВКЛЮЧЕНО'}</span>
+                </h3>
+                <p className="mu m-0 text-[14px]">
+                  {siteContent.hidePrices === '1'
+                    ? 'Вместо цифр на сайте отображается «Цена по запросу» (на главной, в прайсе, на страницах котлованов и вывоза).'
+                    : 'Сейчас на сайте видны цены из каталога. Нажмите кнопку справа, чтобы скрыть все цены.'}
+                  <br />
+                  Переключатель сохраняется в этом браузере. Чтобы скрыть цены сразу для всех на
+                  genpodryad.kz, добавьте строку <b>Скрыть цены | да</b> во вкладку «Настройки»
+                  Таблицы №1.
+                </p>
+              </div>
+              <button
+                type="button"
+                className={siteContent.hidePrices === '1' ? 'btn sm' : 'btn g sm'}
+                onClick={() => {
+                  const hide = siteContent.hidePrices !== '1';
+                  onSiteContentSave({
+                    ...siteContent,
+                    hidePrices: hide ? '1' : '',
+                  });
+                  onToast(
+                    hide
+                      ? 'Цены скрыты — на сайте показано «Цена по запросу»'
+                      : 'Цены снова включены на сайте'
+                  );
+                }}
+              >
+                {siteContent.hidePrices === '1' ? 'Включить цены' : 'Отключить цены'}
+              </button>
             </div>
           </div>
 

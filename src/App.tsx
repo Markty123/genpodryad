@@ -1,6 +1,7 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AdminPanel, type SiteContacts } from './components/AdminPanel';
 import { LeadForm } from './components/LeadForm';
+import { PartnersSection } from './components/PartnersSection';
 import { CAT_MAP, FAQ_ITEMS, RU_KZ_TEXT, type Lang } from './lib/i18n';
 import {
   CLIENT_DEFAULT_WEBHOOK_URL,
@@ -1212,6 +1213,11 @@ export default function App() {
               </p>
             </div>
           </section>
+
+          <PartnersSection
+            eyebrow={String(t.partners_eb)}
+            heading={renderWithEm(String(t.partners_h2))}
+          />
 
           <section className="k">
             <div className="w">

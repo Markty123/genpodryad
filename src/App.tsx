@@ -199,10 +199,17 @@ export default function App() {
     return merged;
   });
 
-  const [siteContent, setSiteContent] = useState<SiteContent>(() => ({
-    ...DEFAULT_SITE_CONTENT,
-    ...loadJson<Partial<SiteContent>>(K_CNT, {}),
-  }));
+  const [siteContent, setSiteContent] = useState<SiteContent>(() => {
+    const saved = loadJson<Partial<SiteContent>>(K_CNT, {});
+    const merged = { ...DEFAULT_SITE_CONTENT, ...saved };
+    if (parseMapEmbedInput(merged.mapEmbed).mode !== 'iframe') {
+      merged.mapEmbed = DEFAULT_SITE_CONTENT.mapEmbed;
+    }
+    if (!merged.mapCaption || merged.mapCaption === 'Алматы') {
+      merged.mapCaption = DEFAULT_SITE_CONTENT.mapCaption;
+    }
+    return merged;
+  });
 
   const [leads, setLeads] = useState<LeadRecord[]>(() =>
     loadJson<LeadRecord[]>(K_REQ, [])
@@ -325,7 +332,9 @@ export default function App() {
             if (patch.truckCapacity) contentPatch.truckCapacity = patch.truckCapacity;
             if (patch.wasteDestination) contentPatch.wasteDestination = patch.wasteDestination;
             if (patch.wasteExcluded) contentPatch.wasteExcluded = patch.wasteExcluded;
-            if (patch.mapEmbed) contentPatch.mapEmbed = patch.mapEmbed;
+            if (patch.mapEmbed && parseMapEmbedInput(patch.mapEmbed).mode === 'iframe') {
+              contentPatch.mapEmbed = patch.mapEmbed;
+            }
             if (patch.mapCaption) contentPatch.mapCaption = patch.mapCaption;
             if (typeof patch.hidePrices === 'string') contentPatch.hidePrices = patch.hidePrices;
             if (Object.keys(contentPatch).length > 0) {
@@ -1177,7 +1186,7 @@ export default function App() {
                       {m.fr === '—' ? '\u00A0' : `${lang === 'kz' ? 'фракциясы' : 'фракция'} ${m.fr}`}
                     </p>
                     <p className="pr">
-                      {siteContent.hidePrices === '1' ? (
+                      {siteContent.hidePrices === '1' || m.price <= 0 ? (
                         <small className="text-[15px] font-bold">
                           {lang === 'kz' ? 'Бағасы сұраныс бойынша' : 'Цена по запросу'}
                         </small>
@@ -1548,7 +1557,7 @@ export default function App() {
                           <td className="font-semibold">{fullName}</td>
                           <td className="whitespace-nowrap">
                             <b>
-                              {siteContent.hidePrices === '1' ? (
+                              {siteContent.hidePrices === '1' || m.price <= 0 ? (
                                 lang === 'kz' ? 'Сұраныс бойынша' : 'По запросу'
                               ) : (
                                 <>
@@ -1676,34 +1685,19 @@ export default function App() {
                   </div>
                 </div>
               </div>
-              {parsedMap.mode === 'iframe' ? (
-                <div className="map-box rv mt-4">
-                  <iframe
-                    src={parsedMap.url}
-                    title={siteContent.mapCaption || String(t.ct_h)}
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    allowFullScreen
-                  />
-                </div>
-              ) : parsedMap.mode === 'link' ? (
-                <div className="map-link-card rv mt-4">
-                  <h3>{siteContent.mapCaption || (lang === 'kz' ? 'Картада' : 'Мы на карте')}</h3>
-                  <p>{contacts.address}</p>
-                  <a
-                    className="btn sm"
-                    href={parsedMap.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {lang === 'kz' ? 'Картада ашу' : 'Открыть на карте'}
-                  </a>
-                </div>
-              ) : (
-                <div className="ph rv mt-4" style={{ aspectRatio: '16/7' }}>
-                  <span>{String(t.map_placeholder)}</span>
-                </div>
-              )}
+              <div className="map-box rv mt-4">
+                <iframe
+                  src={
+                    parsedMap.mode === 'iframe'
+                      ? parsedMap.url
+                      : DEFAULT_SITE_CONTENT.mapEmbed
+                  }
+                  title={siteContent.mapCaption || contacts.address}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              </div>
             </div>
           </section>
         </div>

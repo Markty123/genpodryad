@@ -292,8 +292,15 @@ export function parseCatalogCsv(csv: string): CatalogItem[] {
     const row = rows[r];
     const rawName = (row[iName] || '').trim();
     if (!rawName) continue;
-    const price = parsePrice(row[iPrice] || '');
-    if (price <= 0) continue;
+    const rawPriceCell = (row[iPrice] || '').trim();
+    const rawPriceLower = rawPriceCell.toLowerCase();
+    const isOnRequest =
+      rawPriceLower.includes('запрос') ||
+      rawPriceLower.includes('сұраныс') ||
+      rawPriceLower.includes('договор') ||
+      rawPriceLower.includes('келісім');
+    const price = parsePrice(rawPriceCell);
+    if (price <= 0 && !isOnRequest) continue;
 
     const rawCat = iCat >= 0 ? row[iCat] : '';
     const rawFr = iFr >= 0 ? row[iFr] : '';
@@ -394,8 +401,9 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   truckCapacity: 'Вместимость кузовов самосвалов: указать из данных компании.',
   wasteDestination: 'Указать, куда вывозим и есть ли подтверждающие документы.',
   wasteExcluded: 'Список ограничений добавим от компании.',
-  mapEmbed: '',
-  mapCaption: 'Алматы',
+  mapEmbed:
+    'https://maps.google.com/maps?q=43.283967,76.981586&z=16&hl=ru&output=embed',
+  mapCaption: 'г. Алматы, БЦ «Станица», улица Чаплина 66/71, офис 223.1',
   hidePrices: '',
 };
 
